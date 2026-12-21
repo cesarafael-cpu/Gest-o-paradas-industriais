@@ -42,13 +42,20 @@ router.get('/notificacoes/preferencias', autenticar, async (req: AuthRequest, re
 // 4. Salvar ou atualizar preferência de horário/dias do usuário logado
 router.put('/notificacoes/preferencias', autenticar, async (req: AuthRequest, res) => {
   try {
-    const { diasSemana, horaInicio, horaFim, ativo } = req.body
+    const { diasSemana, horaInicio, horaFim, notificarWhatsapp, telefoneWhatsapp, ativo } = req.body
     const usuarioId = req.usuario!.id
 
     const pref = await prisma.preferenciaNotificacao.upsert({
       where: { usuarioId },
-      update: { diasSemana, horaInicio, horaFim, ativo },
-      create: { usuarioId, diasSemana, horaInicio, horaFim, ativo: ativo ?? true}
+      update: { diasSemana, horaInicio, horaFim, notificarWhatsapp, telefoneWhatsapp, ativo },
+      create: { 
+        usuarioId, 
+        diasSemana, 
+        horaInicio, 
+        horaFim, 
+        notificarWhatsapp: notificarWhatsapp ?? false,
+        telefoneWhatsapp: telefoneWhatsapp ?? null,
+        ativo: ativo ?? true}
     })
 
     res.json(pref)
