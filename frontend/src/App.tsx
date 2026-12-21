@@ -2,6 +2,9 @@ import { useState } from 'react'
 import './App.css'
 import { Login } from './pages/Login'
 import { Maquinas } from './pages/Maquinas'
+import { Paradas } from './pages/Paradas'
+import { Dashboard } from './pages/Dashboard'
+import { Notificacoes } from './pages/Notificacoes'
 
 interface Usuario {
   id: number
@@ -14,7 +17,8 @@ export default function App() {
     const salvo = localStorage.getItem('usuario')
     return salvo ? JSON.parse(salvo) : null
   })
-
+  const [aba, setAba] = useState<'dashboard' | 'maquinas' | 'paradas' | 'notificacoes'>('dashboard')
+  
   function handleLogout() {
     localStorage.removeItem('token')
     localStorage.removeItem('usuario')
@@ -31,7 +35,17 @@ export default function App() {
         <h2>Olá, {usuario.nome} ({usuario.perfil})</h2>
         <button onClick={handleLogout}>Sair</button>
       </header>
-      <Maquinas/>
+    
+     <nav style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
+        <button onClick={() => setAba('dashboard')}>Dashboard</button>
+        <button onClick={() => setAba('notificacoes')}>Notificacoes</button>
+        <button onClick={() => setAba('paradas')}>Paradas</button>
+        <button onClick={() => setAba('maquinas')}>Máquinas</button>
+      </nav>
+
+      {aba === 'dashboard' && <Dashboard />}
+      {aba === 'paradas' && <Paradas />}
+      {aba === 'maquinas' && <Maquinas />}
     </div>
   )
 }
