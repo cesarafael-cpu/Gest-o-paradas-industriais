@@ -5,6 +5,7 @@ import { Maquinas } from './pages/Maquinas'
 import { Paradas } from './pages/Paradas'
 import { Dashboard } from './pages/Dashboard'
 import { Notificacoes } from './pages/Notificacoes'
+import { Relatorios } from './pages/Relatorios' 
 
 interface Usuario {
   id: number
@@ -17,7 +18,7 @@ export default function App() {
     const salvo = localStorage.getItem('usuario')
     return salvo ? JSON.parse(salvo) : null
   })
-  const [aba, setAba] = useState<'dashboard' | 'maquinas' | 'paradas' | 'notificacoes'>('dashboard')
+  const [aba, setAba] = useState<'dashboard' | 'maquinas' | 'paradas' | 'notificacoes' | 'relatorios'>('dashboard')
   
   function handleLogout() {
     localStorage.removeItem('token')
@@ -41,12 +42,15 @@ export default function App() {
         <button onClick={() => setAba('notificacoes')}>Notificacoes</button>
         <button onClick={() => setAba('paradas')}>Paradas</button>
         <button onClick={() => setAba('maquinas')}>Máquinas</button>
+        <button onClick={() => setAba('relatorios')}>Relatórios</button>
+
       </nav>
 
       {aba === 'dashboard' && <Dashboard />}
       {aba === 'paradas' && <Paradas />}
       {aba === 'maquinas' && <Maquinas />}
       {aba === 'notificacoes' && <Notificacoes />}
+      {aba === 'relatorios' && <Relatorios />}
     </div>
   )
 }
