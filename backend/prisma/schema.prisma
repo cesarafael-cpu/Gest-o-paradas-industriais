@@ -109,11 +109,13 @@ model RelatorioTurno {
 }
 
 model PreferenciaNotificacao {
-  id          Int     @id @default(autoincrement())
-  usuarioId   Int     @unique @map("usuario_id")
-  diasSemana  String  @map("dias_semana") // ex: "1,2,3,4,5" (0=Dom, 1=Seg ... 6=Sáb)  
-  horaInicio  String  @map("hora_inicio") // ex: "05:00"
-  horaFim     String  @map("hora_fim")    // ex: "17:00"
+  id                Int     @id @default(autoincrement())
+  usuarioId         Int     @unique @map("usuario_id")
+  diasSemana        String  @map("dias_semana") // ex: "1,2,3,4,5" (0=Dom, 1=Seg ... 6=Sáb)  
+  horaInicio        String  @map("hora_inicio") // ex: "05:00"
+  horaFim           String  @map("hora_fim")    // ex: "17:00"
+  notificarWhatsapp Boolean @default(false) @map("notificar_whatsapp")
+  telefoneWhatsapp  String? @map("telefone_whatsapp")
   ativo       Boolean @default(true)
 
   ususario    Usuario @relation(fields: [usuarioId], references: [id])
