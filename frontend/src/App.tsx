@@ -46,6 +46,7 @@ export default function App() {
       {aba === 'dashboard' && <Dashboard />}
       {aba === 'paradas' && <Paradas />}
       {aba === 'maquinas' && <Maquinas />}
+      {aba === 'notificacoes' && <Notificacoes />}
     </div>
   )
 }
