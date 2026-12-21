@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import { Login } from './pages/Login'
+import { Maquinas } from './pages/Maquinas'
 
 interface Usuario {
   id: number
@@ -30,7 +31,7 @@ export default function App() {
         <h2>Olá, {usuario.nome} ({usuario.perfil})</h2>
         <button onClick={handleLogout}>Sair</button>
       </header>
-      <p>Login realizado com sucesso! Aqui vamos colocar o Dashboard e as Paradas.</p>
+      <Maquinas/>
     </div>
   )
 }
