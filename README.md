@@ -74,7 +74,7 @@ A evolução do sistema poderá incluir recursos como:
 - Cálculo automático do tempo de parada.
 - Ranking de máquinas com maior número de ocorrências.
 - Análise dos principais motivos de paradas.
-- Indicadores de MTTR e MTBF.
+- Indicadores de MTTR(Tempo Médio para Reparo) e MTBF(Tempo Médio entre Falhas).
 - Relatórios por máquina, linha e período.
 - Identificação de reincidências.
 - Análise de dados para apoiar a tomada de decisão.
