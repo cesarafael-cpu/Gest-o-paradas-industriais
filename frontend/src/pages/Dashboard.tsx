@@ -30,20 +30,20 @@ export function Dashboard() {
 
 return (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-    <h3>Indicadores de Produção</h3>
+    <h2>Indicadores de Produção</h2>
 
-    <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-      <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, minWidth: 150 }}>
+    <div style={{ display: 'flex', gap: 15, flexWrap: 'wrap' }}>
+      <div style={{ border: '1px solid #b6a404', padding: 45, borderRadius: 8, minWidth: 150 }}>
         <small>Total de Paradas</small>
         <h2 style={{ margin: '8px 0 0' }}>{totalParadas}</h2>
       </div>
 
-      <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, minWidth: 150 }}>
+      <div style={{ border: '1px solid #b6a404', padding: 45, borderRadius: 8, minWidth: 150 }}>
         <small>Tempo Total Parado</small>
         <h2 style={{ margin: '8px 0 0' }}>{tempoTotalMin}</h2>
       </div>
 
-      <div style={{ border: '1px solid #ccc', padding: 16, borderRadius: 8, minWidth: 150 }}>
+      <div style={{ border: '1px solid #b6a404', padding: 45, borderRadius: 8, minWidth: 150 }}>
         <small>MTTR (Média de Reparo)</small>
         <h2 style={{ margin: '8px 0 0' }}>{mttr} min</h2>
       </div>
