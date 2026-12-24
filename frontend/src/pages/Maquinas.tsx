@@ -16,7 +16,7 @@ interface Maquina {
 }
 
 export function Maquinas() {
-  const [Linhas, setLinhas] = useState<Linha[]>([])
+  const [linhas, setLinhas] = useState<Linha[]>([])
   const [maquinas, setMaquinas] = useState<Maquina[]>([])
 
   const [nomeLinha, setNomeLinha] = useState('')
@@ -68,13 +68,50 @@ export function Maquinas() {
       <section>
         <h3>Cadastrar linha de produção</h3>
         <form onSubmit={handleCriarLinha} style={{ display: 'flex', gap: 8}}>
-          <input placeholder="Nome (ex: Linha 1" value={nomeLinha} onChange={(e) => setNomeLinha(e.target.value)} required />
+          <input placeholder="Linha (ex: Linha A)" value={nomeLinha} onChange={(e) => setNomeLinha(e.target.value)} required />
 
-          <input placeholder="Setor (ex: Sopro" value={setorLinha} onChange={(e) => setSetorLinha(e.target.value)} required />
+          <input placeholder="Setor (ex: Up 01)" value={setorLinha} onChange={(e) => setSetorLinha(e.target.value)} required />
 
           <button type="submit">Adicionar Linha</button>
         </form>
       </section>
+
+      <section>
+        <h3>Cadastrar Máquina</h3>
+        <form onSubmit={handleCriarMaquina} style={{ display: 'flex', gap: 8, flexWrap: 'wrap'}}>
+          <select value={linhaId} onChange={(e) => setLinhaId(e.target.value)} required>
+            <option value="">Selecione a linha...</option>
+            {linhas.map((L) => (
+              <option key={L.id} value={L.id}>{L.nome}</option>
+            ))}
+          </select>
+
+          <input 
+            placeholder="Código (ex: SOP-01)"
+            value={codigo}
+            onChange={(e) => setCodigo(e.target.value)}
+            required
+          />
+
+          <input 
+            placeholder="Nome (ex: Sopradora 01)"
+            value={nomeMaquina}
+            onChange={(e) => setNomeMaquina(e.target.value)}
+            required
+          />
+
+          <input 
+            placeholder="Tipo (ex: SOP-01)"
+            value={tipo}
+            onChange={(e) => setTipo(e.target.value)}
+            required
+          />
+          
+      <button type="submit">Adicionar Máquina</button>
+
+        </form>
+      </section>
+
 
       <section>
         <h3>Máquinas Cadastradas ({maquinas.length})</h3>

@@ -32,7 +32,7 @@ export function Login({ onLogin }: LoginProps) {
       <h2>🏭 Gestão de paradas </h2>
       <p>Entre com sua conta para continuar.</p>
 
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection:      'column', gap: 12}}>
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12}}>
 
         <input
           type="email"

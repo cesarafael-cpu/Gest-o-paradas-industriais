@@ -46,10 +46,10 @@ export function Relatorios() {
           <label>
             Turma:
             <select value={turma} onChange={(e) => setTurma(e.target.value)}>
-              <option value="A">Turma A</option>
-              <option value="B">Turma B</option>
-              <option value="C">Turma C</option>
-              <option value="D">Turma D</option>
+              <option value="A">Escala A(Diurno)</option>
+              <option value="B">Escala A(Noturno)</option>
+              <option value="C">Escala B(Diurno)</option>
+              <option value="D">Escala B(Noturno)</option>
             </select>
           </label>
           <label>

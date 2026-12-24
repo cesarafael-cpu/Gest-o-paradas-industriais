@@ -76,7 +76,7 @@ export function Paradas() {
       <section>
         <h3>Cadastrar Motivo de parada</h3>
         <form onSubmit={handleCriarMotivo} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <input placeholder="Código (ex: MEC-01)" value={codMotivo} onChange={(e) => setCodMotivo(e.target.value)} required />
+          <input placeholder="Código (ex: CM, OP ou QA)" value={codMotivo} onChange={(e) => setCodMotivo(e.target.value)} required />
           <input placeholder="Descrição (ex: Rolamento" value={descMotivo} onChange={(e) => setDescMotivo(e.target.value)} required />
           <input placeholder="Categoria (ex: Mecânica)" value={catMotivo} onChange={(e) => setCatMotivo(e.target.value)} required />
         </form>
