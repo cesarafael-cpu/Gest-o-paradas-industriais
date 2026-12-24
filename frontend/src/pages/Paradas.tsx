@@ -6,7 +6,7 @@ interface Motivo { id: number; codigo: string; descricao: string; categoria: str
 interface Parada {
   id: number
   inicio: string
-  fim: string
+  fim: string | null
   duracaoMinutos: number | null
   observacao: string | null
   acaoCorretiva: string | null
@@ -29,6 +29,10 @@ export function Paradas() {
   const [duracaoMinutos, setDuracaoMinutos] = useState('')
   const [observacao, setObservacao] = useState('')
   const [acaoCorretiva, setAcaoCorretiva] = useState('')
+
+  const [encerrandoId, setEncerrandoId] = useState<number | null>(null)
+  const [acaoEncerrar, setAcaoEncerrar] = useState('')
+  const [duracaoEncerrar, setDuracaoEncerrar] = useState('')
 
   async function carregar() {
     const [resMaq, resMot, resPar] = await Promise.all([
@@ -71,14 +75,27 @@ export function Paradas() {
     carregar()
   }
 
+  async function handleEncerrarParada(e: SyntheticEvent, id: number) {
+    e.preventDefault()
+    await api.patch(`/paradas/${id}/encerrar`, {
+    acaoCorretiva: acaoEncerrar,
+    duracaoMinutos: duracaoEncerrar ? Number(duracaoEncerrar) : undefined
+  })
+    setEncerrandoId(null)
+    setAcaoEncerrar('')
+    setDuracaoEncerrar('')
+    carregar()
+  }
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <section>
         <h3>Cadastrar Motivo de parada</h3>
         <form onSubmit={handleCriarMotivo} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <input placeholder="Código (ex: CM, OP ou QA)" value={codMotivo} onChange={(e) => setCodMotivo(e.target.value)} required />
-          <input placeholder="Descrição (ex: Rolamento" value={descMotivo} onChange={(e) => setDescMotivo(e.target.value)} required />
+          <input placeholder="Descrição (ex: Rolamento)" value={descMotivo} onChange={(e) => setDescMotivo(e.target.value)} required />
           <input placeholder="Categoria (ex: Mecânica)" value={catMotivo} onChange={(e) => setCatMotivo(e.target.value)} required />
+          <button type="submit">Adicionar Motivo</button>
         </form>
       </section>
 
@@ -92,14 +109,25 @@ export function Paradas() {
             ))}
           </select>
 
-          <input type="number"
+          <select value={motivoId} onChange={(e) => setMotivoId(e.target.value)} required>
+            <option value="">Selecione o Motivo...</option>
+            {motivos.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.codigo} - {m.descricao} ({m.categoria})
+              </option>
+            ))}
+          </select>
+
+          <input 
           type="number"
           placeholder="Tempo parado em minutos (opcional se em andamento)"
           value={duracaoMinutos}
           onChange={(e) => setDuracaoMinutos(e.target.value)}
           />
+
           <input placeholder="Observação (opcional)" value={observacao} onChange={(e) => setObservacao(e.target.value)} />
           <input placeholder="O que foi feito para voltar a rodar (opcional)" value={acaoCorretiva} onChange={(e) => setAcaoCorretiva(e.target.value)} />
+
           <button type="submit">Registrar Parada</button>
         </form>
       </section>
@@ -112,6 +140,33 @@ export function Paradas() {
               <strong>{p.maquina.codigo}</strong> | {p.motivo.descricao} ({p.motivo.categoria}) -{''}
               {p.duracaoMinutos !== null ? `${p.duracaoMinutos} min` : 'Em andamento'} | Operador: {p.operador.nome}
               {p.acaoCorretiva && <div>Açao corretiva: {p.acaoCorretiva}</div>}
+              {!p.fim && encerrandoId !== p.id && (
+                <button type="button" onClick={() => setEncerrandoId(p.id)}>
+                  Encerrar parada
+                </button>
+              )}
+
+              {encerrandoId === p.id && (
+                <form
+                  onSubmit={(e) => handleEncerrarParada(e, p.id)}
+                  style={{display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap'}}>
+                  <input
+                    placeholder="O que foi feito para voltar a rodar?"
+                    value={acaoEncerrar}
+                    onChange={(e) => setAcaoEncerrar(e.target.value)}
+                    required
+                  />
+                  <input
+                    type="number"
+                    placeholder="Duração em min (opcional)"
+                    value={duracaoEncerrar}
+                    onChange={(e) => setAcaoEncerrar(e.target.value)}
+                    required
+                  />
+                  <button type="submit">Confirmar</button>
+                  <button type="button" onClick={() => setEncerrandoId(null)}></button>
+                </form>
+              )}
             </li>
           ))}
         </ul>

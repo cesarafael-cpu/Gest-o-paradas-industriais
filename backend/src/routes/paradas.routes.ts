@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { prisma } from '../lib/prisma.js'
 import { autenticar, type AuthRequest } from '../routes/middlewares/auth.middleware.js'
+import { notificarParada } from '../services/notificacao.service.js'
 
 const router = Router()
 
@@ -42,6 +43,9 @@ router.post('/paradas', autenticar, async (req: AuthRequest, res) => {
     // Se informou inicio e fim, mas não a duração -> calcula a duração
     if (dataFim && duracao === null) {
       duracao = Math.round((dataFim.getTime() - dataInicio.getTime()) / 60000)
+    } else if (!dataFim && duracao !== null) {
+      // <-- AQUI (1): calcula o fim quando o operador informa a duração
+      dataFim = new Date(dataInicio.getTime() + duracao * 60000)
     }
 
     const parada = await prisma.parada.create({
@@ -57,6 +61,9 @@ router.post('/paradas', autenticar, async (req: AuthRequest, res) => {
       },
       include: { maquina: true, motivo: true, operador: { select: { id: true, nome: true }}}
     })
+
+    // <-- Chama regra de notificação / WhatsApp (>= 15 min)
+    await notificarParada(parada)
 
     res.status(201).json(parada)
   } catch (error) {
