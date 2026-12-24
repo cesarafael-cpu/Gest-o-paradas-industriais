@@ -1,94 +1,102 @@
 # 🏭 Sistema de Gestão de Paradas Industriais
 
-## 📋 Sobre o projeto
+Aplicação web para registrar e acompanhar paradas de máquinas, organizar informações de produção e apoiar a gestão de ocorrências industriais.
 
-O **Sistema de Gestão de Paradas Industriais** é uma aplicação desenvolvida para registrar, acompanhar e gerenciar ocorrências de paradas em máquinas e equipamentos industriais.
+## Funcionalidades disponíveis
 
-A proposta é permitir que o operador registre uma ocorrência diretamente pelo celular, informando qual máquina apresentou o problema, o motivo da parada e qual ação corretiva foi realizada para restabelecer o funcionamento do equipamento.
+- **Autenticação:** login com e-mail e senha; a API usa tokens JWT e armazena senhas com hash.
+- **Linhas e máquinas:** cadastro e consulta de linhas de produção e das máquinas associadas.
+- **Paradas:** cadastro de motivos e registro de ocorrências com máquina, motivo, observações e ação corretiva. Uma parada pode permanecer em andamento e ser encerrada depois.
+- **Notificações internas:** ao registrar uma parada, o sistema cria notificações para usuários ativos com perfil de supervisor, coordenador ou gerente. É possível marcá-las como lidas.
+- **Preferências de notificação:** configuração de dias da semana e horários permitidos, além de opção para informar telefone e habilitar notificações por WhatsApp.
+- **Dashboard:** consulta de paradas por período, linha e máquina; exibe status das máquinas, total de paradas, tempo parado, MTTR, MTBF e gráficos por categoria e máquina.
+- **Relatórios de turno:** geração e consulta de relatórios por turma, turno e intervalo de datas. Os turnos considerados são diurno (05:00–17:00) e noturno (17:00–05:00).
 
-A partir do registro, as informações são disponibilizadas em tempo real para os responsáveis pela gestão da produção, incluindo Supervisão, Coordenação e Gerência.
+> **WhatsApp:** a integração com um provedor ainda não está implementada. Mesmo com a preferência habilitada, o backend apenas registra no console as mensagens elegíveis (paradas de pelo menos 15 minutos, dentro dos dias e horários configurados).
 
-O objetivo é proporcionar maior visibilidade sobre as ocorrências no ambiente produtivo, facilitar a comunicação entre operação e gestão e construir uma base histórica de dados que permita identificar problemas recorrentes e oportunidades de melhoria.
+## Tecnologias
 
-## 🎯 Objetivos do sistema
+- **Frontend:** React, TypeScript, Vite, React Router, Axios e Recharts.
+- **Backend:** Node.js, Express e TypeScript.
+- **Banco de dados:** PostgreSQL, acessado por Prisma.
+- **Autenticação:** JWT e bcrypt.
 
-- Digitalizar o processo de registro de paradas industriais.
-- Facilitar o lançamento de ocorrências diretamente pelo operador.
-- Notificar Supervisão, Coordenação e Gerência em tempo real.
-- Melhorar a comunicação entre operação e gestão.
-- Manter um histórico de paradas, motivos e ações corretivas.
-- Identificar máquinas com maior frequência de ocorrências.
-- Identificar os principais motivos de paradas.
-- Gerar informações para análise e tomada de decisão.
-- Contribuir para a melhoria contínua dos processos produtivos.
+## Requisitos
 
-## ⚙️ Funcionamento
+- Node.js e npm.
+- PostgreSQL em execução.
 
-O fluxo principal do sistema funciona da seguinte maneira:
+## Como executar localmente
 
-1. **Identificação da parada:** o operador identifica que uma máquina interrompeu sua operação.
-2. **Registro da ocorrência:** utilizando o sistema pelo celular, o operador seleciona a máquina e registra a parada.
-3. **Informação do motivo:** o operador informa o motivo da ocorrência.
-4. **Ação corretiva:** após a intervenção, o operador registra qual ação foi realizada para solucionar o problema.
-5. **Notificação automática:** Supervisão, Coordenação e Gerência recebem as informações da ocorrência.
-6. **Acompanhamento:** os responsáveis podem acompanhar as ocorrências e verificar a situação das máquinas.
-7. **Histórico:** os registros ficam armazenados para consultas e análises futuras.
+### 1. Configurar o banco e o backend
 
-## 📊 Informações gerenciadas
+Crie um banco PostgreSQL e configure `backend/.env`:
 
-O sistema deverá permitir o registro e acompanhamento de informações como:
+```env
+DATABASE_URL="postgresql://postgres:sua_senha@localhost:5432/gestao_paradas?schema=public"
+JWT_SECRET="defina-uma-chave-secreta"
+PORT=3333
+```
 
-- Máquina e linha de produção.
-- Data e horário da ocorrência.
-- Operador responsável pelo registro.
-- Motivo da parada.
-- Descrição do problema identificado.
-- Ação corretiva realizada.
-- Horário de retorno da máquina à operação.
-- Tempo total de parada.
-- Status da ocorrência.
+No terminal, instale as dependências, aplique as migrações e inicie a API:
 
-## 👥 Público-alvo
+```bash
+cd backend
+npm install
+npx prisma migrate dev
+npm run dev
+```
 
-- **Operadores:** responsáveis pelo registro das ocorrências.
-- **Supervisores:** responsáveis pelo acompanhamento das paradas e das ações realizadas.
-- **Coordenadores:** responsáveis pela análise das ocorrências e acompanhamento dos indicadores.
-- **Gerentes:** responsáveis pela visão geral do desempenho produtivo e tomada de decisões.
+A API ficará disponível em `http://localhost:3333`. O endpoint `GET /health` pode ser usado para verificar se o servidor está ativo.
 
-## 💡 Benefícios esperados
+### 2. Criar o primeiro usuário
 
-- Maior agilidade na comunicação de problemas.
-- Redução da dependência de registros manuais e comunicação informal.
-- Maior transparência sobre o que acontece no ambiente produtivo.
-- Facilidade na identificação de problemas recorrentes.
-- Melhor acompanhamento das ações corretivas.
-- Disponibilidade de dados históricos para análise.
-- Apoio à gestão da manutenção e da produção.
-- Fortalecimento da cultura de melhoria contínua.
+O frontend não possui tela de cadastro. Crie um usuário enviando uma requisição `POST` para `http://localhost:3333/auth/register` com um corpo JSON como:
 
-## 🚀 Visão futura
+```json
+{
+  "nome": "Administrador",
+  "matricula": "001",
+  "email": "admin@exemplo.com",
+  "senha": "troque-esta-senha",
+  "perfil": "gerente"
+}
+```
 
-A evolução do sistema poderá incluir recursos como:
+Os perfis usados nas notificações são `supervisor`, `coordenador` e `gerente`.
 
-- Dashboard com indicadores de paradas.
-- Cálculo automático do tempo de parada.
-- Ranking de máquinas com maior número de ocorrências.
-- Análise dos principais motivos de paradas.
-- Indicadores de MTTR(Tempo Médio para Reparo) e MTBF(Tempo Médio entre Falhas).
-- Relatórios por máquina, linha e período.
-- Identificação de reincidências.
-- Análise de dados para apoiar a tomada de decisão.
-- Aplicação de inteligência artificial para identificar padrões e antecipar possíveis problemas.
+### 3. Iniciar o frontend
 
-## 🛠️ Tecnologias
+Em outro terminal, na raiz do projeto:
 
-*As tecnologias utilizadas foram React, TypeScript, Node.js, Prisma, PostgreSQL
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
----
+Abra no navegador o endereço informado pelo Vite. O frontend está configurado para acessar a API em `http://localhost:3333`.
 
-## Como Rodar o projeto localmente
-Como rodar o projeto localmente (npm install, configurar .env, npx prisma migrate dev, npm run dev no backend e no frontend).
+## API
 
-**Status do projeto:** Em desenvolvimento.
+Com exceção do cadastro e do login, as rotas abaixo exigem autenticação e recebem o token no cabeçalho `Authorization: Bearer <token>`.
 
-**Objetivo principal:** Transformar ocorrências industriais em informações acessíveis, organizadas e úteis para a gestão da produção.
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| `POST` | `/auth/register` | Cadastra um usuário |
+| `POST` | `/auth/login` | Autentica e retorna um token JWT |
+| `GET`, `POST` | `/linhas` | Consulta ou cadastra linhas de produção |
+| `GET`, `POST` | `/maquinas` | Consulta ou cadastra máquinas |
+| `GET`, `POST` | `/motivos` | Consulta ou cadastra motivos de parada |
+| `GET`, `POST` | `/paradas` | Consulta o histórico ou registra uma parada |
+| `PATCH` | `/paradas/:id/encerrar` | Encerra uma parada em andamento |
+| `GET` | `/notificacoes` | Consulta notificações do usuário autenticado |
+| `PATCH` | `/notificacoes/:id/ler` | Marca uma notificação como lida |
+| `GET`, `PUT` | `/notificacoes/preferencias` | Consulta ou atualiza preferências de notificação |
+| `GET`, `POST` | `/relatorios/turno` | Consulta ou gera relatórios de turno |
+
+## Status e próximos passos
+
+**Status:** em desenvolvimento.
+
+As funcionalidades de dashboard, indicadores e relatórios já estão disponíveis. Próximas evoluções podem incluir a integração efetiva com um provedor de WhatsApp e melhorias nas análises e nos relatórios.
