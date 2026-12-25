@@ -33,6 +33,7 @@ export function Paradas() {
   const [encerrandoId, setEncerrandoId] = useState<number | null>(null)
   const [acaoEncerrar, setAcaoEncerrar] = useState('')
   const [duracaoEncerrar, setDuracaoEncerrar] = useState('')
+  const [filtroTempo, setFiltroTempo] = useState<'todas' | 'abertas' | 'curtas' | 'medias' | 'grandes'>('todas')
 
   async function carregar() {
     const [resMaq, resMot, resPar] = await Promise.all([
@@ -87,6 +88,14 @@ export function Paradas() {
     carregar()
   }
 
+  const paradasFiltradas = paradas.filter((p) => {
+  if (filtroTempo === 'abertas') return !p.fim
+  if (filtroTempo === 'curtas') return p.duracaoMinutos !== null && p.duracaoMinutos <= 5
+  if (filtroTempo === 'medias') return p.duracaoMinutos !== null && p.duracaoMinutos > 5 && p.duracaoMinutos < 15
+  if (filtroTempo === 'grandes') return p.duracaoMinutos !== null && p.duracaoMinutos >= 15
+  return true
+})
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <section>
@@ -132,14 +141,24 @@ export function Paradas() {
         </form>
       </section>
 
-      <section>
-        <h3>Histórico de Paradas ({paradas.length})</h3>
+            <section className="mes-card">
+        <h3>Histórico de Paradas ({paradasFiltradas.length})</h3>
+
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '12px 0 16px' }}>
+          <button className={filtroTempo === 'todas' ? 'mes-btn' : 'mes-btn-outline'} onClick={() => setFiltroTempo('todas')}>Todas</button>
+          <button className={filtroTempo === 'abertas' ? 'mes-btn' : 'mes-btn-outline'} onClick={() => setFiltroTempo('abertas')}>Em andamento</button>
+          <button className={filtroTempo === 'curtas' ? 'mes-btn' : 'mes-btn-outline'} onClick={() => setFiltroTempo('curtas')}>≤ 5 min</button>
+          <button className={filtroTempo === 'medias' ? 'mes-btn' : 'mes-btn-outline'} onClick={() => setFiltroTempo('medias')}>6 a 14 min</button>
+          <button className={filtroTempo === 'grandes' ? 'mes-btn' : 'mes-btn-outline'} onClick={() => setFiltroTempo('grandes')}>≥ 15 min (WhatsApp)</button>
+        </div>
+
         <ul style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {paradas.map((p) => (
+          {paradasFiltradas.map((p) => (
             <li key={p.id}>
-              <strong>{p.maquina.codigo}</strong> | {p.motivo.descricao} ({p.motivo.categoria}) -{''}
+              <strong>{p.maquina.codigo}</strong> | {p.motivo.descricao} ({p.motivo.categoria}) -{' '}
               {p.duracaoMinutos !== null ? `${p.duracaoMinutos} min` : 'Em andamento'} | Operador: {p.operador.nome}
-              {p.acaoCorretiva && <div>Açao corretiva: {p.acaoCorretiva}</div>}
+              {p.acaoCorretiva && <div>Ação corretiva: {p.acaoCorretiva}</div>}
+
               {!p.fim && encerrandoId !== p.id && (
                 <button type="button" onClick={() => setEncerrandoId(p.id)}>
                   Encerrar parada
@@ -149,7 +168,8 @@ export function Paradas() {
               {encerrandoId === p.id && (
                 <form
                   onSubmit={(e) => handleEncerrarParada(e, p.id)}
-                  style={{display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap'}}>
+                  style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}
+                >
                   <input
                     placeholder="O que foi feito para voltar a rodar?"
                     value={acaoEncerrar}
@@ -160,11 +180,10 @@ export function Paradas() {
                     type="number"
                     placeholder="Duração em min (opcional)"
                     value={duracaoEncerrar}
-                    onChange={(e) => setAcaoEncerrar(e.target.value)}
-                    required
+                    onChange={(e) => setDuracaoEncerrar(e.target.value)}
                   />
                   <button type="submit">Confirmar</button>
-                  <button type="button" onClick={() => setEncerrandoId(null)}></button>
+                  <button type="button" onClick={() => setEncerrandoId(null)}>Cancelar</button>
                 </form>
               )}
             </li>

@@ -110,8 +110,11 @@ export function Dashboard() {
       <h3 style={{ color: '#0f7ee6'}}>Indicadores de Produção</h3>
 
       {/* Filtros */}
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', }}>
-        <select value={periodoDias} onChange={(e) => setPeriodoDias(Number(e.target.value))}>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        <select value={periodoDias} 
+          onChange={(e) => setPeriodoDias(Number(e.target.value))}
+          //npm run devstyle={selecStyle}
+          >
           <option value={1}>Últimas 24h</option>
           <option value={7}>Últimos 7 dias</option>
           <option value={30}>Últimos 30 dias</option>
@@ -197,12 +200,12 @@ export function Dashboard() {
           <h2 style={{ margin: '8px 0 0' }}>{tempoTotalMin} min</h2>
         </div>
 
-        <div style={{ ...cardStyle, backgroundColor: '#6cade9', borderColor: '#0481f7' }}>
+        <div style={{ ...cardStyle, backgroundColor: '#6cade9' }}>
           <small>MTTR (Média Reparo)</small>
           <h2 style={{ margin: '8px 0 0'}}>{mttr} min</h2>
         </div>
 
-        <div style={{ ...cardStyle, backgroundColor: '#6cade9', borderColor: '#0481f7' }}>
+        <div style={{ ...cardStyle, backgroundColor: '#6cade9' }}>
           <small>MTBF (Entre Falhas)</small>
           <h2 style={{ margin: '8px 0 0' }}>{mtbf} min</h2>
         </div>

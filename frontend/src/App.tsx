@@ -56,8 +56,8 @@ export default function App() {
     <div className="mes-layout">
       <aside className="mes-sidebar">
         <div className="mes-brand">
-          MES Paradas
-          <span>Gestão Industrial 4.0</span>
+          SGPI 
+          <span>Sistema de  Gestão de Paradas Industriais</span>
         </div>
 
         {itensMenu.map((item) => (
